@@ -1,0 +1,45 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TimeDisplayer.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="100"
+        x:Class="TimeDisplayer.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="{Binding CurrentConfig.WindowTitle}"
+        Width="{Binding CurrentConfig.WindowWidth}"
+        Height="{Binding CurrentConfig.WindowHeight}"
+        Background="{Binding CurrentConfig.BackgroundColor}"
+        Opacity="{Binding CurrentConfig.Opacity}"
+        Topmost="{Binding CurrentConfig.IsTopmost}"
+        WindowStartupLocation="CenterScreen"
+        SystemDecorations="Full"
+        CanResize="False"
+        PointerPressed="WindowPointerPressed">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Grid>
+        <TextBlock Text="{Binding CurrentTime}" 
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Center"
+                   FontSize="{Binding CurrentConfig.FontSize}"
+                   Foreground="{Binding CurrentConfig.FontColor}"
+                   FontWeight="Bold"
+                   Margin="10"/>
+    </Grid>
+
+    <Window.ContextFlyout>
+        <MenuFlyout>
+            <MenuItem Header="设置" Click="SettingsMenuItem_Click"/>
+            <MenuItem Header="关于" Click="AboutMenuItem_Click"/>
+            <MenuItem Header="退出" Click="ExitMenuItem_Click"/>
+        </MenuFlyout>
+    </Window.ContextFlyout>
+    <Window.KeyBindings>
+        <KeyBinding Gesture="Ctrl+Q" Command="{Binding ExitApplicationCommand}"/>
+    </Window.KeyBindings>
+</Window>

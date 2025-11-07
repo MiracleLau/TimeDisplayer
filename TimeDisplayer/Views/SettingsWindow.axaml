@@ -1,0 +1,78 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TimeDisplayer.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="500"
+        x:Class="TimeDisplayer.Views.SettingsWindow"
+        x:DataType="vm:SettingsWindowViewModel"
+        Title="设置"
+        Width="400"
+        Height="500"
+        WindowStartupLocation="CenterScreen">
+
+    <Design.DataContext>
+        <vm:SettingsWindowViewModel/>
+    </Design.DataContext>
+
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="15">
+            <TextBlock Text="时间悬浮窗设置" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+            
+            <!-- 窗口大小设置 -->
+            <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Margin="10" Padding="15">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="窗口设置" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Grid.Column="0" Text="标题:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBox Grid.Column="1" Text="{Binding WindowTitle}" Watermark="窗口标题"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Grid.Column="0" Text="宽度:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <NumericUpDown Grid.Column="1" Value="{Binding WindowWidth}" Minimum="200" Maximum="800" Increment="10"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Grid.Column="0" Text="高度:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <NumericUpDown Grid.Column="1" Value="{Binding WindowHeight}" Minimum="50" Maximum="300" Increment="10"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            
+            <!-- 外观设置 -->
+            <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Margin="10" Padding="15">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="外观设置" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Grid.Column="0" Text="背景颜色:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBox Grid.Column="1" Text="{Binding BackgroundColor}" Watermark="#RRGGBB or ColorName"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Grid.Column="0" Text="字体颜色:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBox Grid.Column="1" Text="{Binding FontColor}" Watermark="#RRGGBB or ColorName"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Grid.Column="0" Text="不透明度:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <Slider Grid.Column="1" Value="{Binding Opacity}" Minimum="0.1" Maximum="1.0" TickFrequency="0.1"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="Auto,*">
+                        <TextBlock Grid.Column="0" Text="字体大小:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <NumericUpDown Grid.Column="1" Value="{Binding FontSize}" Minimum="10" Maximum="50" Increment="1"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            
+            <!-- 行为设置 -->
+            <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Margin="10" Padding="15">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="行为设置" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <CheckBox IsChecked="{Binding IsTopmost}" Content="窗口置顶"/>
+                </StackPanel>
+            </Border>
+            
+            <!-- 操作按钮 -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Margin="0,20,0,0">
+                <Button Content="关闭" Click="CloseButton_Click" Width="80" Height="30"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>
