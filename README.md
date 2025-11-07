@@ -85,14 +85,44 @@ dotnet build
 ```
 
 ### 发布应用
+
+#### 一键编译脚本（推荐）
 ```bash
-dotnet publish -c Release -r <RUNTIME_IDENTIFIER>
+# 编译所有平台
+./build-all-platforms.sh
+
+# 只编译 Windows x64
+./build-win-x64.sh
+
+# 只编译 macOS (x64 + ARM64)
+./build-macos.sh
+```
+
+#### 手动编译
+```bash
+# Windows (推荐 - 无控制台窗口)
+dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+
+# macOS x64 (Intel)
+dotnet publish -c Release -r osx-x64 --self-contained true -p:PublishSingleFile=true
+
+# macOS ARM64 (Apple Silicon)
+dotnet publish -c Release -r osx-arm64 --self-contained true -p:PublishSingleFile=true
+
+# Linux
+dotnet publish -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true
 ```
 
 支持的运行时标识符：
 - `win-x64` - Windows 64位
-- `osx-x64` - macOS 64位
+- `osx-x64` - macOS Intel 64位
+- `osx-arm64` - macOS Apple Silicon
 - `linux-x64` - Linux 64位
+
+**注意**：
+- 在Windows上发布时，确保使用`--self-contained true`和`-p:PublishSingleFile=true`参数可以避免控制台窗口弹出
+- 编译后的可执行文件在 `bin/Release/net9.0/{运行时标识符}/publish/` 目录下
+- macOS版本需要给予执行权限：`chmod +x TimeDisplayer`
 
 ## 许可证
 
